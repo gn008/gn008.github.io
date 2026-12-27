@@ -237,6 +237,8 @@
         font-size: 0.96rem;
       }
 
+      .pub-card .note > strong { color: var(--text); }
+
       @media (max-width: 640px) {
         .page {
           width: min(100vw - 24px, 980px);
@@ -375,7 +377,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2611.13017" target="_blank" rel="noreferrer">Multi-Future Drafting: Mixture Block Drafters for Tree-Verified Speculative Decoding</a></p>
                 <p class="pub-venue">arXiv 2026</p>
                 <p class="note">
-                  Lossless speculative decoding that drafts multiple coherent futures in one pass and verifies them in a single tree. Up to 7.8× speedup over autoregressive decoding on Qwen3.5-4B at batch size 1. Code and model checkpoints released.
+                  Lossless speculative decoding that drafts multiple coherent futures in one pass and verifies them in a single tree. <strong>Up to 7.8× speedup</strong> over autoregressive decoding on Qwen3.5-4B at batch size 1. Code and model checkpoints released.
                 </p>
                 <div class="pub-links">
                   <a href="https://hhhhhhy5.github.io/multi-future-drafting/" target="_blank" rel="noreferrer">Project</a>
@@ -440,7 +442,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2610.04225" target="_blank" rel="noreferrer">FlashGaze: Training-Free Multi-Scale Patch Pruning For Efficient Video Understanding</a></p>
                 <p class="pub-venue">arXiv 2026</p>
                 <p class="note">
-                  Training-free patch pruning for efficient video understanding. On Qwen3-VL-8B, retains 98% of baseline accuracy on LongVideoBench with up to 5.4× faster vision encoding and 17× faster MLLM prefill.
+                  Training-free patch pruning for efficient video understanding. On Qwen3-VL-8B, retains 98% of baseline accuracy on LongVideoBench with up to 5.4× faster vision encoding and <strong>up to 17× faster MLLM prefill</strong>.
                 </p>
                 <div class="pub-links">
                   <a href="https://zephyrzhu1.github.io/FlashGaze/" target="_blank" rel="noreferrer">Project</a>
@@ -480,7 +482,7 @@
                 <p class="pub-venue">IEEE TPAMI 2026</p>
                 <a class="pub-venue pub-spotlight" href="https://www.alphaxiv.org/abs/2612.the-top-100-ai-papers-in-2026" target="_blank" rel="noreferrer">alphaXiv Top 100 AI Papers in 2026</a>
                 <p class="note">
-                  Helios is the first 14B video model to generate minute-long videos at 19.5 FPS on a single NVIDIA H100. Inference is supported in <a href="https://huggingface.co/docs/diffusers/api/pipelines/helios" target="_blank" rel="noreferrer">Diffusers</a>, <a href="https://github.com/sgl-project/sglang/blob/f35b48d5f98b9e366157c08c569b3a116922eca2/python/sglang/multimodal_gen/configs/pipeline_configs/helios.py" target="_blank" rel="noreferrer">SGLang</a> and <a href="https://github.com/vllm-project/vllm-omni/blob/main/recipes/Helios/Helios.md" target="_blank" rel="noreferrer">vLLM-Omni</a>.
+                  Helios is the first 14B video model to generate minute-long videos at <strong>19.5 FPS on a single NVIDIA H100</strong>. Inference is supported in <a href="https://huggingface.co/docs/diffusers/api/pipelines/helios" target="_blank" rel="noreferrer">Diffusers</a>, <a href="https://github.com/sgl-project/sglang/blob/f35b48d5f98b9e366157c08c569b3a116922eca2/python/sglang/multimodal_gen/configs/pipeline_configs/helios.py" target="_blank" rel="noreferrer">SGLang</a> and <a href="https://github.com/vllm-project/vllm-omni/blob/main/recipes/Helios/Helios.md" target="_blank" rel="noreferrer">vLLM-Omni</a>.
                 </p>
                 <div class="pub-links">
                   <a href="https://pku-yuangroup.github.io/Helios-Page/" target="_blank" rel="noreferrer">Project</a>
@@ -527,7 +529,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2602.02092" target="_blank" rel="noreferrer">FSVideo: Fast Speed Video Diffusion Model in a Highly-Compressed Latent Space</a></p>
                 <p class="pub-venue">arXiv 2026</p>
                 <p class="note">
-                  For a five-second 720p video on two H100s, FSVideo’s diffusion transformer ran in 19.4 seconds, 42.3× faster than Wan2.1-I2V-14B at comparable quality.
+                  For a five-second 720p video on two H100s, FSVideo’s diffusion transformer ran in 19.4 seconds, <strong>42.3× faster than Wan2.1-I2V-14B</strong> at comparable quality.
                 </p>
                 <div class="pub-links">
                   <a href="https://kingofprank.github.io/fsvideo/" target="_blank" rel="noreferrer">Project</a>
@@ -547,7 +549,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2601.07287" target="_blank" rel="noreferrer">Focal Guidance: Unlocking Controllability from Semantic-Weak Layers in Video Diffusion Models</a></p>
                 <p class="pub-venue">arXiv 2026</p>
                 <p class="note">
-                  Focal Guidance strengthens text instructions in layers that rely too heavily on the reference image. It improved instruction following on our benchmark by 3.97% for Wan2.1-I2V and 7.44% for HunyuanVideo-I2V.
+                  Focal Guidance strengthens text instructions in layers that rely too heavily on the reference image. It improved instruction following in both Wan2.1-I2V and HunyuanVideo-I2V.
                 </p>
                 <div class="pub-links">
                   <a href="https://arxiv.org/abs/2601.07287" target="_blank" rel="noreferrer">Paper</a>
@@ -596,7 +598,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2402.13929" target="_blank" rel="noreferrer">SDXL-Lightning: Progressive Adversarial Diffusion Distillation</a></p>
                 <p class="pub-venue">arXiv 2024</p>
                 <p class="note">
-                  SDXL-Lightning has run over a billion times on Replicate. The <a href="https://forums.developer.nvidia.com/t/introducing-sdxl-lightning-new-lightning-fast-model-on-nvidia-api-catalog/295807" target="_blank" rel="noreferrer">NVIDIA API Catalog</a> and <a href="https://blog.cloudflare.com/february-28-2024-workersai-catalog-update/" target="_blank" rel="noreferrer">Cloudflare Workers AI</a> both offered it to developers.
+                  SDXL-Lightning has surpassed <a href="https://replicate.com/bytedance/sdxl-lightning-4step" target="_blank" rel="noreferrer"><strong>1 billion runs on Replicate</strong></a>. The <a href="https://forums.developer.nvidia.com/t/introducing-sdxl-lightning-new-lightning-fast-model-on-nvidia-api-catalog/295807" target="_blank" rel="noreferrer">NVIDIA API Catalog</a> and <a href="https://blog.cloudflare.com/february-28-2024-workersai-catalog-update/" target="_blank" rel="noreferrer">Cloudflare Workers AI</a> both offered it to developers.
                 </p>
                 <div class="pub-links">
                   <a href="https://arxiv.org/abs/2402.13929" target="_blank" rel="noreferrer">Paper</a>
@@ -612,7 +614,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2403.12706" target="_blank" rel="noreferrer">AnimateDiff-Lightning: Cross-Model Diffusion Distillation</a></p>
                 <p class="pub-venue">arXiv 2024</p>
                 <p class="note">
-                  AnimateDiff-Lightning accelerates video generation across different image models. It has surpassed 60 million downloads on Hugging Face.
+                  AnimateDiff-Lightning accelerates video generation across different image models. It has surpassed <a href="https://huggingface.co/ByteDance/AnimateDiff-Lightning" target="_blank" rel="noreferrer"><strong>63 million downloads on Hugging Face</strong></a>.
                 </p>
                 <div class="pub-links">
                   <a href="https://arxiv.org/abs/2403.12706" target="_blank" rel="noreferrer">Paper</a>
@@ -683,7 +685,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2305.08891" target="_blank" rel="noreferrer">Common Diffusion Noise Schedules and Sample Steps are Flawed</a></p>
                 <p class="pub-venue">WACV 2024</p>
                 <p class="note">
-                  Our zero-terminal SNR correction helps diffusion models generate very dark and very bright images. <a href="https://huggingface.co/docs/diffusers/api/schedulers/ddim" target="_blank" rel="noreferrer">Hugging Face Diffusers</a>, <a href="https://github.com/Comfy-Org/ComfyUI/blob/master/comfy/model_sampling.py#L202-L203" target="_blank" rel="noreferrer">ComfyUI</a> and <a href="https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/master/modules/sd_models.py#L664-L670" target="_blank" rel="noreferrer">Stable Diffusion WebUI</a> support it. <a href="https://huggingface.co/zai-org/CogVideoX-5b/blob/main/scheduler/scheduler_config.json" target="_blank" rel="noreferrer">CogVideoX-5B</a> and the <a href="https://huggingface.co/tencent/Hunyuan3D-2/blob/main/hunyuan3d-paint-v2-0/scheduler/scheduler_config.json" target="_blank" rel="noreferrer">Hunyuan3D 2.0 texture generator</a> use it. Apple and EPFL enable it by default in their <a href="https://github.com/apple-aiml-research/ml-4m/blob/6ab03b8d48fd62098e1c3fae8c2513a6e946338f/run_training_divae.py#L165-L168" target="_blank" rel="noreferrer">4M diffusion decoder training code</a>.
+                  Our zero-terminal SNR correction helps diffusion models generate very dark and very bright images. As of December 2026, it was the <a href="https://paperverge.com/conferences/wacv/2024" target="_blank" rel="noreferrer"><strong>third most cited paper at WACV 2024</strong></a> by OpenAlex citation count. <a href="https://huggingface.co/docs/diffusers/api/schedulers/ddim" target="_blank" rel="noreferrer">Hugging Face Diffusers</a>, <a href="https://github.com/Comfy-Org/ComfyUI/blob/master/comfy/model_sampling.py#L202-L203" target="_blank" rel="noreferrer">ComfyUI</a> and <a href="https://github.com/AUTOMATIC1111/stable-diffusion-webui/blob/master/modules/sd_models.py#L664-L670" target="_blank" rel="noreferrer">Stable Diffusion WebUI</a> support it. <a href="https://huggingface.co/zai-org/CogVideoX-5b/blob/main/scheduler/scheduler_config.json" target="_blank" rel="noreferrer">CogVideoX-5B</a> and the <a href="https://huggingface.co/tencent/Hunyuan3D-2/blob/main/hunyuan3d-paint-v2-0/scheduler/scheduler_config.json" target="_blank" rel="noreferrer">Hunyuan3D 2.0 texture generator</a> use it. Apple and EPFL enable it by default in their <a href="https://github.com/apple-aiml-research/ml-4m/blob/6ab03b8d48fd62098e1c3fae8c2513a6e946338f/run_training_divae.py#L165-L168" target="_blank" rel="noreferrer">4M diffusion decoder training code</a>.
                 </p>
                 <div class="pub-links">
                   <a href="https://arxiv.org/abs/2305.08891" target="_blank" rel="noreferrer">Paper</a>
