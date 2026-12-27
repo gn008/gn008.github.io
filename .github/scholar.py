@@ -1,52 +1,25 @@
-"""Save the all-time citations from Xiao Yang's public Google Scholar profile."""
+"""Cache the total citation count from the public Google Scholar badge endpoint."""
 import json
 from datetime import datetime, timezone
-from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import urlopen
 
 PROFILE = "_MAKSLkAAAAJ"
+URL = f"https://google-scholar-badge.vercel.app/citations?user={PROFILE}"
 
 
-class Metrics(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.in_table = self.in_cell = False
-        self.cells = []
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if tag == "table" and attrs.get("id") == "gsc_rsb_st":
-            self.in_table = True
-        if self.in_table and tag == "td" and "gsc_rsb_std" in attrs.get("class", "").split():
-            self.in_cell = True
-            self.cells.append("")
-
-    def handle_data(self, text):
-        if self.in_cell:
-            self.cells[-1] += text
-
-    def handle_endtag(self, tag):
-        if tag == "td":
-            self.in_cell = False
-        elif tag == "table":
-            self.in_table = False
-
-
-def citations(html):
-    metrics = Metrics()
-    metrics.feed(html)
-    if PROFILE not in html or len(metrics.cells) < 6:
-        raise ValueError("Missing Scholar profile or metrics table")
-    total, recent = [int(value.replace(",", "")) for value in metrics.cells[:2]]
-    if not 0 <= recent <= total or total < 4000:
-        raise ValueError("Unexpected Scholar counts")
-    return total
+def citations(badge):
+    if badge.get("label") != "Citations" or badge.get("namedLogo") != "Google Scholar":
+        raise ValueError("Unexpected Scholar badge")
+    value = str(badge.get("message", "")).replace(",", "")
+    if not value.isdecimal() or not 4000 <= int(value) < 100_000_000:
+        raise ValueError("Unexpected citation count")
+    return int(value)
 
 
 if __name__ == "__main__":
-    with urlopen(f"https://scholar.google.com/citations?user={PROFILE}&hl=en", timeout=25) as page:
-        total = citations(page.read().decode("utf-8"))
+    with urlopen(URL, timeout=30) as response:
+        total = citations(json.load(response))
     data = {"profile": PROFILE, "citations": total, "updated": datetime.now(timezone.utc).date().isoformat()}
     Path("scholar.json").write_text(json.dumps(data) + "\n")
     print(data)

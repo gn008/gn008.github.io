@@ -16,8 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-      - name: Read the public profile
+      - uses: actions/checkout@v6
+      - name: Read the Google Scholar badge
         run: python3 .github/scholar.py
       - name: Publish only the validated count on the data branch
         run: |
