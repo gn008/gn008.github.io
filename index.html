@@ -324,7 +324,7 @@
         <ul class="news-list">
           <li id="kernlean"><span class="meta">[2026/12]</span> With <b>KernLean</b>, our Lean 4 verification framework, we found and reproduced <b>89 groups of bugs across 13 open-source projects</b>, including FlashAttention, vLLM and SGLang. <a href="./kernlean/">View all 81 public bug reports &rarr;</a></li>
           <li><span class="meta">[2026/12]</span> alphaXiv selected <a href="#helios">Helios</a> for <a href="https://www.alphaxiv.org/abs/2612.the-top-100-ai-papers-in-2026" target="_blank" rel="noreferrer"><i>The Top 100 AI Papers in 2026</i></a> in the “Diffusion and flow models” category. <a href="https://doi.org/10.1109/TPAMI.2026.3750238" target="_blank" rel="noreferrer"><b>IEEE TPAMI</b></a> accepted the paper in November.</li>
-          <li><span class="meta">[2026/11]</span> We introduced <a href="#pinground">PinGround</a> for parallel visual grounding and released <a href="#multi-future-drafting">Multi-Future Drafting</a> with <a href="https://github.com/hhhhhhy5/multi-future-drafting" target="_blank" rel="noreferrer">code</a> and <a href="https://huggingface.co/hhhhhhy5" target="_blank" rel="noreferrer">model checkpoints</a>.</li>
+          <li><span class="meta">[2026/11]</span> We released <a href="#multi-future-drafting">Multi-Future Drafting</a> for lossless speculative decoding, including <a href="https://github.com/hhhhhhy5/multi-future-drafting" target="_blank" rel="noreferrer">code</a> and <a href="https://huggingface.co/hhhhhhy5" target="_blank" rel="noreferrer">model checkpoints</a>.</li>
           <li><span class="meta">[2026/10]</span> Canva launched <a href="https://www.canva.com/newsroom/news/canva-craft/" target="_blank" rel="noreferrer">Craft</a>, an image generator that debuted at <b>#4 on DesignArena</b>, and <a href="https://www.canva.com/newsroom/news/canva-brush/" target="_blank" rel="noreferrer">Brush</a>, a design editing agent that reduced cost per edit by <b>46%</b> compared with Canva’s previous OpenAI-powered agent. My team accelerated inference for both and contributed to Craft’s training strategy.</li>
           <li><span class="meta">[2026/06]</span> <a href="https://www.canva.com/magic-layers/" target="_blank" rel="noreferrer">Canva Magic Layers</a> <a href="https://www.canva.com/newsroom/news/magic-layers-ai-assistants/" target="_blank" rel="noreferrer">expanded to ChatGPT and Gemini</a>. My team accelerated the models that turn flat images into editable layers.</li>
         </ul>
@@ -480,7 +480,7 @@
                 <p class="pub-venue">IEEE TPAMI 2026</p>
                 <a class="pub-venue pub-spotlight" href="https://www.alphaxiv.org/abs/2612.the-top-100-ai-papers-in-2026" target="_blank" rel="noreferrer">alphaXiv Top 100 AI Papers in 2026</a>
                 <p class="note">
-                  Helios is the first 14B video model to reach 19.5 FPS on a single NVIDIA H100. It supports minute-scale video generation.
+                  Helios is the first 14B video model to reach 19.5 FPS on a single NVIDIA H100. It supports minute-scale video generation. The <a href="https://github.com/yyfz/Warp-as-History" target="_blank" rel="noreferrer">Warp-as-History</a> team uses Helios-Distilled for camera-controlled video generation. Inference is supported in <a href="https://huggingface.co/docs/diffusers/api/pipelines/helios" target="_blank" rel="noreferrer">Diffusers</a>, <a href="https://github.com/sgl-project/sglang/blob/f35b48d5f98b9e366157c08c569b3a116922eca2/python/sglang/multimodal_gen/configs/pipeline_configs/helios.py" target="_blank" rel="noreferrer">SGLang</a> and <a href="https://github.com/vllm-project/vllm-omni/blob/main/recipes/Helios/Helios.md" target="_blank" rel="noreferrer">vLLM-Omni</a>.
                 </p>
                 <div class="pub-links">
                   <a href="https://pku-yuangroup.github.io/Helios-Page/" target="_blank" rel="noreferrer">Project</a>
@@ -596,7 +596,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2402.13929" target="_blank" rel="noreferrer">SDXL-Lightning: Progressive Adversarial Diffusion Distillation</a></p>
                 <p class="pub-venue">arXiv 2024</p>
                 <p class="note">
-                  SDXL-Lightning generates high-resolution images in a few denoising steps. The model has been run more than a billion times on Replicate.
+                  SDXL-Lightning has run over a billion times on Replicate. The <a href="https://forums.developer.nvidia.com/t/introducing-sdxl-lightning-new-lightning-fast-model-on-nvidia-api-catalog/295807" target="_blank" rel="noreferrer">NVIDIA API Catalog</a> and <a href="https://blog.cloudflare.com/february-28-2024-workersai-catalog-update/" target="_blank" rel="noreferrer">Cloudflare Workers AI</a> both offered it to developers. <a href="https://machinelearning.apple.com/research/transporting-activations" target="_blank" rel="noreferrer">Apple</a> used it to control the content of generated images. <a href="https://cloud.google.com/blog/products/compute/accelerating-ai-inference-with-google-cloud-tpus-and-gpus" target="_blank" rel="noreferrer">Google Cloud</a> measured 12 images per second at 1024 × 1024 on a TPU v5e-8. ByteDance’s <a href="https://arxiv.org/html/2404.16022v1" target="_blank" rel="noreferrer">PuLID</a> uses the four-step model to train for identity preservation.
                 </p>
                 <div class="pub-links">
                   <a href="https://arxiv.org/abs/2402.13929" target="_blank" rel="noreferrer">Paper</a>
@@ -612,7 +612,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2403.12706" target="_blank" rel="noreferrer">AnimateDiff-Lightning: Cross-Model Diffusion Distillation</a></p>
                 <p class="pub-venue">arXiv 2024</p>
                 <p class="note">
-                  AnimateDiff-Lightning accelerates video generation across different image models through cross-model distillation. It has been downloaded more than 60 million times on Hugging Face.
+                  AnimateDiff-Lightning has surpassed 60 million downloads on Hugging Face. Researchers at Alibaba Cloud, Zhejiang University and South China University of Technology <a href="https://arxiv.org/html/2507.13753v1" target="_blank" rel="noreferrer">chose the eight-step model</a> to keep motion consistent in <a href="https://github.com/Tonniia/EVS" target="_blank" rel="noreferrer">EVS</a>, their video synthesis system.
                 </p>
                 <div class="pub-links">
                   <a href="https://arxiv.org/abs/2403.12706" target="_blank" rel="noreferrer">Paper</a>
@@ -631,7 +631,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2308.16512" target="_blank" rel="noreferrer">MVDream: Multi-view Diffusion for 3D Generation</a></p>
                 <p class="pub-venue">ICLR 2024</p>
                 <p class="note">
-                  MVDream generates consistent views of a 3D object from a text prompt. <a href="https://arxiv.org/html/2402.05054v1" target="_blank" rel="noreferrer">LGM</a> uses these views to reconstruct 3D objects. <a href="https://github.com/NVlabs/dream-in-4d" target="_blank" rel="noreferrer">NVIDIA’s Dream-in-4D</a> uses MVDream to build a static 3D scene before learning how it moves.
+                  MVDream generates consistent views of an object from a text prompt. Two NVIDIA projects, <a href="https://github.com/NVlabs/dream-in-4d" target="_blank" rel="noreferrer">Dream-in-4D</a> and <a href="https://research.nvidia.com/labs/toronto-ai/AlignYourGaussians/" target="_blank" rel="noreferrer">Align Your Gaussians</a>, use it to build a 3D scene before animating it.
                 </p>
                 <div class="pub-links">
                   <a href="https://mv-dream.github.io/" target="_blank" rel="noreferrer">Project</a>
@@ -683,7 +683,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2305.08891" target="_blank" rel="noreferrer">Common Diffusion Noise Schedules and Sample Steps are Flawed</a></p>
                 <p class="pub-venue">WACV 2024</p>
                 <p class="note">
-                  We showed that leaving a trace of the original image in the final noising step makes it harder to generate very dark or bright images. Our zero-terminal SNR correction is available in <a href="https://huggingface.co/docs/diffusers/api/schedulers/ddim" target="_blank" rel="noreferrer">Hugging Face Diffusers</a> and used in <a href="https://arxiv.org/abs/2311.10709" target="_blank" rel="noreferrer">Meta’s Emu Video</a>, <a href="https://huggingface.co/zai-org/CogVideoX-5b/blob/main/scheduler/scheduler_config.json" target="_blank" rel="noreferrer">CogVideoX-5B</a> and the <a href="https://huggingface.co/tencent/Hunyuan3D-2/blob/main/hunyuan3d-paint-v2-0/scheduler/scheduler_config.json" target="_blank" rel="noreferrer">Hunyuan3D 2.0 texture generator</a>.
+                  We showed that leaving a trace of the original image in the final noising step makes it harder to generate very dark or bright images. Our zero-terminal SNR correction is available in <a href="https://huggingface.co/docs/diffusers/api/schedulers/ddim" target="_blank" rel="noreferrer">Hugging Face Diffusers</a> and used in <a href="https://arxiv.org/abs/2311.10709" target="_blank" rel="noreferrer">Meta’s Emu Video</a>, <a href="https://huggingface.co/zai-org/CogVideoX-5b/blob/main/scheduler/scheduler_config.json" target="_blank" rel="noreferrer">CogVideoX-5B</a> and the <a href="https://huggingface.co/tencent/Hunyuan3D-2/blob/main/hunyuan3d-paint-v2-0/scheduler/scheduler_config.json" target="_blank" rel="noreferrer">Hunyuan3D 2.0 texture generator</a>. Apple and EPFL’s <a href="https://github.com/apple-aiml-research/ml-4m/blob/6ab03b8d48fd62098e1c3fae8c2513a6e946338f/run_training_divae.py#L165-L168" target="_blank" rel="noreferrer">4M diffusion decoder training code</a> enables this correction by default.
                 </p>
                 <div class="pub-links">
                   <a href="https://arxiv.org/abs/2305.08891" target="_blank" rel="noreferrer">Paper</a>
@@ -794,6 +794,26 @@
                       alt="GitHub stars for SemanticStyleGAN"
                     />
                   </a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" id="aoda">
+            <div class="pub-card">
+              <div class="pub-media">
+                <a href="https://github.com/Mukosame/AODA" target="_blank" rel="noreferrer">
+                  <img src="./src/aoda.png" width="676" height="353" alt="AODA turns freehand sketches of a cookie, watermelon, strawberry and moon into photos, even without training sketches for the last two categories." loading="lazy" />
+                </a>
+              </div>
+              <div>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2104.05703" target="_blank" rel="noreferrer">Adversarial Open Domain Adaptation for Sketch-to-Photo Synthesis</a></p>
+                <p class="pub-venue">WACV 2022</p>
+                <p class="note">
+                  Given a freehand sketch and a class label, AODA generates a realistic image even for categories with no sketches in the training set.
+                </p>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2104.05703" target="_blank" rel="noreferrer">Paper</a>
+                  <a href="https://github.com/Mukosame/AODA" target="_blank" rel="noreferrer">Code</a>
                 </div>
               </div>
             </div>
