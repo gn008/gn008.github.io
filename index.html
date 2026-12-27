@@ -90,8 +90,27 @@
       .links {
         display: flex;
         flex-wrap: wrap;
-        gap: 14px;
+        align-items: center;
+        gap: 8px clamp(12px, 4vw, 24px);
         margin-top: 10px;
+      }
+
+      .scholar-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 9px 3px 7px;
+        border: 1px solid #c7d8e8;
+        border-radius: 6px;
+        background: #eef4fa;
+        font: 500 0.84rem/1.4 system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .scholar-badge:hover {
+        border-color: var(--link);
+        text-decoration: none;
       }
 
       .jump-links {
@@ -277,6 +296,10 @@
         }
 
       }
+      @media (max-width: 350px) {
+        .links { column-gap: 8px; }
+        .jump-links { column-gap: 11px; font-size: 0.82rem; }
+      }
     </style>
   </head>
   <!-- Google tag (gtag.js) -->
@@ -298,10 +321,18 @@
           <h1>Xiao Yang</h1>
           <p class="meta">Research Director at Canva</p>
           <div class="links">
-            <a href="mailto:xiaoyang_seravee@outlook.com">Email</a>/
-            <a href="https://x.com/YangZuoshi" target="_blank" rel="noreferrer">X</a>/
-            <a href="https://www.linkedin.com/in/xiao-yang-46464934/" target="_blank" rel="noreferrer">LinkedIn</a>/
-            <a href="https://scholar.google.com/citations?user=_MAKSLkAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
+            <a href="mailto:xiaoyang_seravee@outlook.com">Email</a>
+            <a href="https://x.com/YangZuoshi" target="_blank" rel="noreferrer">X</a>
+            <a href="https://www.linkedin.com/in/xiao-yang-46464934/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="scholar-badge" href="https://scholar.google.com/citations?user=_MAKSLkAAAAJ&amp;hl=en" target="_blank" rel="noreferrer" title="Google Scholar · Dec 27, 2026">
+              <svg width="19" height="19" viewBox="0 0 24 24" role="img" aria-label="Google Scholar">
+                <path fill="#4285f4" d="M0 9.5 12 0v19z"/>
+                <path fill="#1967d2" d="M24 9.5 12 0v19z"/>
+                <circle fill="#a8c7fa" cx="12" cy="16.5" r="7.5"/>
+                <path fill="#669df6" d="M4.5 16.5a7.5 7.5 0 0 1 15 0z"/>
+              </svg>
+              <span>4,528 citations</span>
+            </a>
           </div>
           <nav class="jump-links" aria-label="On this page">
             <a href="#news">News</a>
@@ -350,7 +381,6 @@
           <a href="#year-2024">2024</a>
           <a href="#year-2023">2023</a>
           <a href="#year-2022">2022</a>
-          <a href="https://scholar.google.com/citations?user=_MAKSLkAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar · 4,528 citations as of Dec 27, 2026 &rarr;</a>
         </nav>
         <h3 class="year-heading" id="year-2026">2026 <a href="#publications">All years &uarr;</a></h3>
         <ul class="pub-list">
@@ -842,5 +872,31 @@
         <p class="note">Updated December 27, 2026 · <a href="#about">Back to About &uarr;</a></p>
       </section>
     </main>
+    <script>
+      // The daily snapshot is separate from the Pages build.
+      const badge = document.querySelector('.scholar-badge');
+      const count = badge.querySelector('span');
+      const key = 'scholar:_MAKSLkAAAAJ';
+      let latest = '2026-12-27';
+      function showStats({ profile, citations, updated }) {
+        if (profile !== '_MAKSLkAAAAJ' || !Number.isSafeInteger(citations) || citations < 4000 ||
+            citations >= 100000000 || !/^\d{4}-\d{2}-\d{2}$/.test(updated) || updated < latest ||
+            !Number.isFinite(Date.parse(updated)) || Date.parse(updated) > Date.now() + 86400000) return false;
+        latest = updated;
+        count.textContent = citations.toLocaleString('en-US') + ' citations';
+        badge.title = 'Google Scholar · ' + updated;
+        return true;
+      }
+      try {
+        showStats(JSON.parse(localStorage.getItem(key) || '{}'));
+      } catch { /* Storage can be unavailable in private browsing. */ }
+      fetch('https://raw.githubusercontent.com/gn008/gn008.github.io/refs/heads/scholar-stats/scholar.json',
+        { cache: 'no-cache', referrerPolicy: 'no-referrer' })
+        .then(response => response.ok ? response.json() : null)
+        .then(data => {
+          if (data && showStats(data)) localStorage.setItem(key, JSON.stringify(data));
+        })
+        .catch(() => { /* Keep the last verified count and the profile link. */ });
+    </script>
   </body>
 </html>
