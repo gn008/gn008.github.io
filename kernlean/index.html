@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KernLean · Open-source bug reports | Xiao Yang</title>
+<meta name="description" content="Browse KernLean's public GPU kernel and host code bug reports across 13 open-source projects, with links to the original GitHub issues.">
+<style>
+*{box-sizing:border-box}
+body{background:#f7f7f4;margin:0;color:#222;font:17px/1.5 Georgia,"Times New Roman",serif}
+main{width:min(920px,calc(100% - 36px));margin:34px auto 60px}
+a{color:#1f5fa8;text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+nav,footer,h2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav,small,footer,output,li a span:first-child{font:14px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+nav,footer,small,output,h2 span{color:#62645e}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.1;margin:36px 0 14px;letter-spacing:-.03em}
+p{margin:0 0 8px;max-width:80ch}
+form{display:grid;grid-template-columns:1fr minmax(270px,38%);gap:12px;margin:24px 0 6px}
+input,select{border:1px solid #b6b9bb;border-radius:5px;background:#fff;color:#222;padding:10px 12px;font:16px system-ui,sans-serif;width:100%;min-width:0}
+[hidden]{display:none}
+section{margin:30px 0 0;scroll-margin-top:12px}
+h2{font-size:21px;margin:0;padding:0 0 8px;border-bottom:1px solid #abaea9;overflow-wrap:anywhere}
+h2 a{color:inherit}
+ul{list-style:none;margin:0;padding:0}
+li a{display:grid;grid-template-columns:72px 1fr;border-bottom:1px solid #dedfd9;padding:11px 4px;color:#242a31;line-height:1.4;overflow-wrap:anywhere}
+li a span:first-child{color:#1f5fa8;padding-top:2px}
+li a:hover,li a:focus-visible{background:#edf1f4;color:#1f5fa8}
+footer{margin-top:38px}
+@media(max-width:620px){main{margin-top:20px}form{grid-template-columns:1fr}li a{grid-template-columns:60px 1fr;font-size:16px;padding-inline:0}h2{font-size:19px}h1{margin-top:26px}small{font-size:13px}}
+</style>
+</head>
+<body>
+<main id="top">
+<nav><a href="../">&larr; Xiao Yang</a><span>December 2026</span></nav>
+<h1>KernLean bug reports</h1>
+<p>We filed <strong>81 public issues</strong> across <strong>13 open-source projects</strong>. They cover 89 groups of GPU kernel and host code bugs. Some reports group related failures under one issue.</p>
+<p>Each link opens the original report on GitHub, where you can follow the discussion and any fixes.</p>
+<form role="search" hidden>
+<input id="q" type="search" aria-label="Search issues" placeholder="Search by keyword or issue number">
+<select aria-label="Filter by project"><option value="">All projects</option>
+<option value="flaggems">flagos-ai/FlagGems (21)</option>
+<option value="liger-kernel">linkedin/Liger-Kernel (11)</option>
+<option value="vllm">vllm-project/vllm (11)</option>
+<option value="sglang">sgl-project/sglang (10)</option>
+<option value="flash-linear-attention">fla-org/flash-linear-attention (6)</option>
+<option value="flashinfer">flashinfer-ai/flashinfer (5)</option>
+<option value="flash-attention">Dao-AILab/flash-attention (4)</option>
+<option value="quack">Dao-AILab/quack (3)</option>
+<option value="deepgemm">deepseek-ai/DeepGEMM (3)</option>
+<option value="ao">pytorch/ao (2)</option>
+<option value="tileops">tile-ai/TileOPs (2)</option>
+<option value="triton">triton-lang/triton (2)</option>
+<option value="unsloth">unslothai/unsloth (1)</option>
+</select>
+</form>
+<output aria-live="polite"></output>
+<section id="flaggems"><h2><a href="https://github.com/flagos-ai/FlagGems"><span>flagos-ai/</span>FlagGems</a><small>21 reports · 29 bug groups</small></h2><ul>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11336"><span>#11336</span><span>rms_norm crashes with TypeError when weight=None (e.g. torch.nn.RMSNorm(..., elementwise_affine=False))</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11337"><span>#11337</span><span>vector_norm kernels overflow int32 column offsets when N approaches 2^31</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11348"><span>#11348</span><span>torch.sort / sort.stable raises ZeroDivisionError on empty reduction dimension</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11349"><span>#11349</span><span>torch.topk silently drops NaN values on NVIDIA backend (largest=True and largest=False)</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11350"><span>#11350</span><span>F.log_softmax fails to propagate NaN across the row (returns finite log-probs)</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11351"><span>#11351</span><span>torch.min / torch.amin silently drop NaN values on NVIDIA backend</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11352"><span>#11352</span><span>int32 index overflows in nll_loss/cross_entropy, Hopper mul, and fused ops (raw tl.program_id instead of tle.program_id)</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11488"><span>#11488</span><span>relu, relu6, threshold, selu, hardshrink, hardsigmoid, and minimum silently turn NaN into finite values</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11489"><span>#11489</span><span>logsumexp returns NaN instead of +inf on rows containing +inf</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11675"><span>#11675</span><span>Silent corruption and OOB global writes on non-contiguous inputs in 6 unary ops (logit, digamma, special_erfinv, special_bessel_y1, special_i1e, arctanh)</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11676"><span>#11676</span><span>masked_select triggers sticky cudaErrorIllegalAddress on non-bool mask and crashes on empty tensors</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11679"><span>#11679</span><span>as_strided_copy crashes with CUDA invalid argument (gridY &gt; 65535) on 2D views with dim_1 &gt; 1,048,560</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11681"><span>#11681</span><span>linalg_householder_product returns uninitialized GPU memory instead of identity matrix when k == 0</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11754"><span>#11754</span><span>Silent output/KV-cache corruption and inactive-storage leaks on strided inputs in scaled_softmax, rwkv_mm_sparsity, and reshape_and_cache_flash</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/11765"><span>#11765</span><span>Silent corruption and uninitialized outputs on non-contiguous views in log_sigmoid_forward, unfold_copy, nll_loss, and triplet_margin_loss</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/12289"><span>#12289</span><span>embedding_backward reads out of bounds and corrupts gradients on expanded stride=0 grad_outputs</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/12290"><span>#12290</span><span>_bind_runner caches first-call CUDA stream in true_divide_, arctanh, and greater_, dropping kernel launches during CUDAGraph capture</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/12291"><span>#12291</span><span>Out-of-bounds global write in geqrf and out-of-bounds KV block read in bf16_paged_mqa_logits on strided 2D views</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/12292"><span>#12292</span><span>In-place Philox RNG ops, .out= wrappers (hardswish, hypot, conv_tbc), and SyncBatchNorm ops overwrite unindexed strided storage gaps</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/12293"><span>#12293</span><span>Silent wrong outputs and gradients on strided views in hardsigmoid, special_logit, bucketize, index_fill_/index_select_backward, and linalg ops</span></a></li>
+<li><a href="https://github.com/flagos-ai/FlagGems/issues/12294"><span>#12294</span><span>Compilation and view crashes on valid shapes and strided inputs in aten.index.Tensor, fft_ifftshift, and special_chebyshev_polynomial_w</span></a></li>
+</ul></section>
+<section id="liger-kernel"><h2><a href="https://github.com/linkedin/Liger-Kernel"><span>linkedin/</span>Liger-Kernel</a><small>11 reports</small></h2><ul>
+<li><a href="https://github.com/linkedin/Liger-Kernel/issues/1776"><span>#1776</span><span>liger_modulated_rms_norm silently returns wrong output for (1, T, H) scale/shift</span></a></li>
+<li><a href="https://github.com/linkedin/Liger-Kernel/issues/1777"><span>#1777</span><span>liger_jsd raises cudaErrorInvalidValue on empty batch (BT=0) under CuTe-DSL backend on SM90+</span></a></li>
+<li><a href="https://github.com/linkedin/Liger-Kernel/issues/1780"><span>#1780</span><span>liger_fused_linear_score_centering silently produces wrong loss and gradients (-inf + inf = NaN in _log_mass)</span></a></li>
+<li><a href="https://github.com/linkedin/Liger-Kernel/issues/1813"><span>#1813</span><span>relu_squared_forward and relu_squared_backward silently corrupt outputs on non-contiguous inputs</span></a></li>
+<li><a href="https://github.com/linkedin/Liger-Kernel/issues/1815"><span>#1815</span><span>fused_ce_tvd_forward and fused_ce_tvd_backward silently corrupt outputs on non-contiguous inputs</span></a></li>
+<li><a href="https://github.com/linkedin/Liger-Kernel/issues/1835"><span>#1835</span><span>triton_grpo_loss and fused_selective_log_softmax crash at completion length L &gt;= 65536 due to gridDim.y limit</span></a></li>
+<li><a href="https://github.com/linkedin/Liger-Kernel/issues/1836"><span>#1836</span><span>Fused linear losses silently corrupt gradients on retain_graph=True backward when grad_output != 1.0</span></a></li>
+<li><a href="https://github.com/linkedin/Liger-Kernel/issues/1865"><span>#1865</span><span>liger_kernel.functional.kl_div crashes under auto backend on SM90+ for odd-width fp16/bf16 vocabularies (V &lt;= 28672)</span></a></li>
+<li><a href="https://github.com/linkedin/Liger-Kernel/issues/1866"><span>#1866</span><span>LigerLayerNorm crashes under SM90+ auto backend on transposed 3D inputs ([T, B, H].transpose(0, 1))</span></a></li>
+<li><a href="https://github.com/linkedin/Liger-Kernel/issues/1867"><span>#1867</span><span>LigerFusedAddRMSNorm, liger_swiglu, and liger_geglu read out of bounds on singleton-batch (1, T, H) broadcast operands</span></a></li>
+<li><a href="https://github.com/linkedin/Liger-Kernel/issues/1868"><span>#1868</span><span>LigerCrossEntropyLoss CuTe-DSL backend mutates saved tensor in place when grad_output != 1.0, corrupting retain_graph=True backward</span></a></li>
+</ul></section>
+<section id="vllm"><h2><a href="https://github.com/vllm-project/vllm"><span>vllm-project/</span>vllm</a><small>11 reports</small></h2><ul>
+<li><a href="https://github.com/vllm-project/vllm/issues/72477"><span>#72477</span><span>_quantize_pad_fp8_kernel overflows int32 token-stride offsets (s * stride_xs and s * stride_ys)</span></a></li>
+<li><a href="https://github.com/vllm-project/vllm/issues/72569"><span>#72569</span><span>batch_invariant bmm_kernel omits int64 cast on pid_b * stride_ab/bb/cb even when A_LARGE/B_LARGE/C_LARGE is set</span></a></li>
+<li><a href="https://github.com/vllm-project/vllm/issues/72571"><span>#72571</span><span>HF3FS kv_cache_gather/scatter_kernel overflows int32 block offsets above 2 GiB per-layer FP8 KV cache</span></a></li>
+<li><a href="https://github.com/vllm-project/vllm/issues/72945"><span>#72945</span><span>XPress fused_add_argmax_to_blk / fused_topc_argmax_to_blk read 8 bytes OOB (cross-request token leak) when logits contain NaN</span></a></li>
+<li><a href="https://github.com/vllm-project/vllm/issues/72946"><span>#72946</span><span>Inkling2 Triton ops put num_tokens on CUDA grid axis Y, crashing with invalid argument at &gt;= 65536 tokens</span></a></li>
+<li><a href="https://github.com/vllm-project/vllm/issues/73074"><span>#73074</span><span>Triton MXFP4 quantizer wipes normal BF16 [2^-126, 2^-125] to zero via .ftz and drops NaN without emitting E8M0 0xFF</span></a></li>
+<li><a href="https://github.com/vllm-project/vllm/issues/74001"><span>#74001</span><span>cutlass_w4a8_mm silently returns wrong output on strided views and triggers sticky cudaErrorIllegalInstruction on unaligned slices</span></a></li>
+<li><a href="https://github.com/vllm-project/vllm/issues/74002"><span>#74002</span><span>compute_token_logprobs assumes unit inner stride on logits and token_ids, silently returning wrong logprobs on strided views</span></a></li>
+<li><a href="https://github.com/vllm-project/vllm/issues/74004"><span>#74004</span><span>indexer_k_quant_and_cache ignores k.stride(0), performs unaligned float2 loads, and bounds tokens by k.size(0) instead of slot_mapping.size(0)</span></a></li>
+<li><a href="https://github.com/vllm-project/vllm/issues/74041"><span>#74041</span><span>_triton_nvfp4_quant_dequant ignores 2D input strides on non-contiguous slices in NVFP4 emulation</span></a></li>
+<li><a href="https://github.com/vllm-project/vllm/issues/74130"><span>#74130</span><span>Signed int32 offset overflow (&gt;= 2^31) in triton_prefill_attention, per_token_quant_int8, mxfp8_utils, and relu2_fp8_quant</span></a></li>
+</ul></section>
+<section id="sglang"><h2><a href="https://github.com/sgl-project/sglang"><span>sgl-project/</span>sglang</a><small>10 reports</small></h2><ul>
+<li><a href="https://github.com/sgl-project/sglang/issues/56091"><span>#56091</span><span>batch_invariant bmm_kernel_persistent omits C_LARGE when promoting batch_idx to int64</span></a></li>
+<li><a href="https://github.com/sgl-project/sglang/issues/56468"><span>#56468</span><span>attn_residual.py: _score_kernel writes out of bounds past scores[T, 16] when nvb &gt;= 16</span></a></li>
+<li><a href="https://github.com/sgl-project/sglang/issues/56469"><span>#56469</span><span>mxfp8_swizzled_triton.py: _mx_e8m0_from_amax clamps E8M0 exponent 255 to 247, turning +inf/NaN into finite values</span></a></li>
+<li><a href="https://github.com/sgl-project/sglang/issues/56470"><span>#56470</span><span>softcap.py: grid puts num_tokens on CUDA grid axis Y, crashing with CUDA invalid argument at &gt;= 65536 tokens</span></a></li>
+<li><a href="https://github.com/sgl-project/sglang/issues/56697"><span>#56697</span><span>dllm_kv_pack.pack_prefix_current crashes with CUDA invalid argument when gridY &gt;= 65536 (64K+ context)</span></a></li>
+<li><a href="https://github.com/sgl-project/sglang/issues/57112"><span>#57112</span><span>top_p_renorm_probs_triton outputs all-zero rows when rounded softmax sum &lt; 1 - top_p</span></a></li>
+<li><a href="https://github.com/sgl-project/sglang/issues/57676"><span>#57676</span><span>gguf: ggml_dequantize segfaults (null function pointer) for unquantized F32/F16/BF16 and unsupported types</span></a></li>
+<li><a href="https://github.com/sgl-project/sglang/issues/57877"><span>#57877</span><span>prefill_attention.py: signed int32 offset overflow in context_attention_fwd on interleaved QKV tensors (&gt;= 2^31)</span></a></li>
+<li><a href="https://github.com/sgl-project/sglang/issues/59005"><span>#59005</span><span>diffusion apply_rotary_embedding corrupts last-dim-strided views and fails on multi-batch CFG slices</span></a></li>
+<li><a href="https://github.com/sgl-project/sglang/issues/59006"><span>#59006</span><span>mamba selective_state_update raises AttributeError on default out=None and Mamba-2 dt_bias=None</span></a></li>
+</ul></section>
+<section id="flash-linear-attention"><h2><a href="https://github.com/fla-org/flash-linear-attention"><span>fla-org/</span>flash-linear-attention</a><small>6 reports</small></h2><ul>
+<li><a href="https://github.com/fla-org/flash-linear-attention/issues/2072"><span>#2072</span><span>chunk_abc / logcumsumexp_fwd_kernel fails to compile for non-power-of-two slot dim M</span></a></li>
+<li><a href="https://github.com/fla-org/flash-linear-attention/issues/2104"><span>#2104</span><span>Hopper TileLang parallel_attn crashes on head dimensions with dim % 16 == 8 or T == 0</span></a></li>
+<li><a href="https://github.com/fla-org/flash-linear-attention/issues/2113"><span>#2113</span><span>Remaining chunk ops place B * H directly on CUDA gridY / gridZ and fail when B * H &gt;= 65536</span></a></li>
+<li><a href="https://github.com/fla-org/flash-linear-attention/issues/2180"><span>#2180</span><span>FusedCrossEntropyLoss and FusedLinearCrossEntropyLoss return NaN loss and gradients for V &gt; 65536 when a vocab tile is all -inf</span></a></li>
+<li><a href="https://github.com/fla-org/flash-linear-attention/issues/2181"><span>#2181</span><span>parallel_wall_attn_decoding reads cross-batch KV cache memory on sliced static KV buffers and transposed queries</span></a></li>
+<li><a href="https://github.com/fla-org/flash-linear-attention/issues/2182"><span>#2182</span><span>PaTHAttention float32 backward fails on Hopper with shared-memory OutOfResources</span></a></li>
+</ul></section>
+<section id="flashinfer"><h2><a href="https://github.com/flashinfer-ai/flashinfer"><span>flashinfer-ai/</span>flashinfer</a><small>5 reports</small></h2><ul>
+<li><a href="https://github.com/flashinfer-ai/flashinfer/issues/10508"><span>#10508</span><span>XQA decode (trtllm_batch_decode_with_kv_cache / xqa) kills process with SIGFPE when batch_size == 0</span></a></li>
+<li><a href="https://github.com/flashinfer-ai/flashinfer/issues/10793"><span>#10793</span><span>fused_rmsnorm_silu silently reads/corrupts inactive storage on row-strided views and faults on unaligned contiguous views</span></a></li>
+<li><a href="https://github.com/flashinfer-ai/flashinfer/issues/10811"><span>#10811</span><span>Signed int32 pointer offset overflow (&gt;= 2^31) in Triton merge_states_kernel and gemm_kernel_persistent</span></a></li>
+<li><a href="https://github.com/flashinfer-ai/flashinfer/issues/11003"><span>#11003</span><span>SM90 CuTe-DSL per_token_group_quant_8bit corrupts zero groups (eps=0), +inf sign, and NaN inputs</span></a></li>
+<li><a href="https://github.com/flashinfer-ai/flashinfer/issues/11004"><span>#11004</span><span>tinygemm_bf16 crashes in cuTensorMapEncodeTiled on 2-byte-aligned contiguous slices and unvalidated K</span></a></li>
+</ul></section>
+<section id="flash-attention"><h2><a href="https://github.com/Dao-AILab/flash-attention"><span>Dao-AILab/</span>flash-attention</a><small>4 reports</small></h2><ul>
+<li><a href="https://github.com/Dao-AILab/flash-attention/issues/3331"><span>#3331</span><span>[FA4] flash_attn_combine with bfloat16/float16 out_partial causes SMEM/GMEM OOB, silent corruption, and cudaErrorIllegalAddress</span></a></li>
+<li><a href="https://github.com/Dao-AILab/flash-attention/issues/3332"><span>#3332</span><span>[FA4] compute_block_sparsity(..., compute_full_blocks=False) crashes during CuTe-DSL JIT tracing</span></a></li>
+<li><a href="https://github.com/Dao-AILab/flash-attention/issues/3350"><span>#3350</span><span>[FA4] flash_attn_func and flash_attn_varlen_func silently return NaN when softmax_scale &lt;= 0</span></a></li>
+<li><a href="https://github.com/Dao-AILab/flash-attention/issues/3361"><span>#3361</span><span>[CuTe] flash_attn_combine rejects contiguous lse_partial tensors of its documented shape</span></a></li>
+</ul></section>
+<section id="quack"><h2><a href="https://github.com/Dao-AILab/quack"><span>Dao-AILab/</span>quack</a><small>3 reports</small></h2><ul>
+<li><a href="https://github.com/Dao-AILab/quack/issues/291"><span>#291</span><span>rmsnorm backward crashes with AttributeError when weight=None and bias is provided</span></a></li>
+<li><a href="https://github.com/Dao-AILab/quack/issues/303"><span>#303</span><span>topk silently drops NaN and +inf logits and returns duplicate column indices on -inf rows</span></a></li>
+<li><a href="https://github.com/Dao-AILab/quack/issues/305"><span>#305</span><span>linear_cross_entropy: signed int32 offset overflow in _lce_glue_row when chunk_size * V &gt; 2^31</span></a></li>
+</ul></section>
+<section id="deepgemm"><h2><a href="https://github.com/deepseek-ai/DeepGEMM"><span>deepseek-ai/</span>DeepGEMM</a><small>3 reports</small></h2><ul>
+<li><a href="https://github.com/deepseek-ai/DeepGEMM/issues/552"><span>#552</span><span>bf16_mega_moe_inference omits y dtype/shape validation, causing silent FP32-as-BF16 corruption and OOB writes</span></a></li>
+<li><a href="https://github.com/deepseek-ai/DeepGEMM/issues/562"><span>#562</span><span>FP8CastWithClamp leaves clamped_count stale on empty-problem early_return</span></a></li>
+<li><a href="https://github.com/deepseek-ai/DeepGEMM/issues/563"><span>#563</span><span>einsum(&quot;bmk,bnk-&gt;mn&quot;) omits output d shape validation, silently writing OOB on undersized d</span></a></li>
+</ul></section>
+<section id="ao"><h2><a href="https://github.com/pytorch/ao"><span>pytorch/</span>ao</a><small>2 reports</small></h2><ul>
+<li><a href="https://github.com/pytorch/ao/issues/5198"><span>#5198</span><span>scaled_int8_mm raises AssertionError when M=1 due to row_scale.squeeze()</span></a></li>
+<li><a href="https://github.com/pytorch/ao/issues/5203"><span>#5203</span><span>blockwise_fp8_gemm_kernel overflows int32 offsets (offs_m * K and offs_m * N)</span></a></li>
+</ul></section>
+<section id="tileops"><h2><a href="https://github.com/tile-ai/TileOPs"><span>tile-ai/</span>TileOPs</a><small>2 reports</small></h2><ul>
+<li><a href="https://github.com/tile-ai/TileOPs/issues/3332"><span>#3332</span><span>[reduction] argmax/argmin fail to compile for unaligned N &gt;= 4097 (including N = 32000)</span></a></li>
+<li><a href="https://github.com/tile-ai/TileOPs/issues/3390"><span>#3390</span><span>[Elementwise] pow(-0.0, b) and pow(-inf, b) return negative sign on fractional exponents with odd round(b)</span></a></li>
+</ul></section>
+<section id="triton"><h2><a href="https://github.com/triton-lang/triton"><span>triton-lang/</span>triton</a><small>2 reports</small></h2><ul>
+<li><a href="https://github.com/triton-lang/triton/issues/13175"><span>#13175</span><span>[triton_kernels] Signed int32 offset overflow in _swiglu and streaming_topk causes global OOB read/write</span></a></li>
+<li><a href="https://github.com/triton-lang/triton/issues/13256"><span>#13256</span><span>[triton_kernels] upcast_from_mxfp reads past undersized scale tensors and clamps FP8 NaN elements to fmax</span></a></li>
+</ul></section>
+<section id="unsloth"><h2><a href="https://github.com/unslothai/unsloth"><span>unslothai/</span>unsloth</a><small>1 report</small></h2><ul>
+<li><a href="https://github.com/unslothai/unsloth/issues/22301"><span>#22301</span><span>int4_packed.py: signed int32 offset overflow in _dequant_kernel and _dequant_repacked_kernel causes OOB write / silent corruption</span></a></li>
+</ul></section>
+<footer><a href="../">&larr; Xiao Yang</a><a href="#top">Back to top &uarr;</a></footer>
+</main>
+<script>
+const form=document.querySelector('form'), search=form.querySelector('input'), project=form.querySelector('select');
+const output=document.querySelector('output');
+const normalize=text=>text.toLowerCase().replace(/[-_]/g,'');
+function filter(){
+  let total=0;
+  const terms=normalize(search.value.trim()).split(/\s+/);
+  for(const section of document.querySelectorAll('section')){
+    const repo=section.querySelector('h2 a').textContent.toLowerCase();
+    let n=0;
+    for(const row of section.querySelectorAll('li')){
+      const text=normalize(repo+' '+row.textContent);
+      row.hidden=!!(project.value&&section.id!==project.value)||!terms.every(term=>text.includes(term));
+      if(!row.hidden)n++;
+    }
+    section.hidden=!n;
+    section.querySelector('small').hidden=!!search.value.trim();
+    total+=n;
+  }
+  output.textContent=total===0?'No matching reports. Try another keyword or project.':total===81?'':total+' of 81 reports';
+}
+form.onsubmit=e=>e.preventDefault();
+form.oninput=filter;
+form.onchange=filter;
+form.hidden=false;
+filter();
+</script>
+</body>
+</html>
