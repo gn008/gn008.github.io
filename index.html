@@ -299,10 +299,25 @@
         }
 
       }
-      @media (max-width: 535px), (min-width: 641px) and (max-width: 755px) {
+      .scholar-count {
+        padding-left: 8px;
+        margin-left: 4px;
+        border-left: 1px solid #b8cce1;
+      }
+
+      @media (max-width: 620px), (min-width: 641px) and (max-width: 850px) {
+        .scholar-count {
+          display: block;
+          border: 0;
+          margin: 0;
+          padding: 0;
+          font-size: 0.76rem;
+          font-weight: 400;
+        }
         .links {
           display: grid;
           grid-template-columns: 1fr 1.35fr;
+          align-items: stretch;
           gap: 8px;
           max-width: 330px;
         }
@@ -357,13 +372,13 @@
               LinkedIn
             </a>
             <a class="scholar-badge" href="https://scholar.google.com/citations?user=_MAKSLkAAAAJ&amp;hl=en" target="_blank" rel="noreferrer" title="Google Scholar · Dec 27, 2026">
-              <svg width="19" height="19" viewBox="0 0 24 24" role="img" aria-label="Google Scholar">
+              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#4285f4" d="M0 9.5 12 0v19z"/>
                 <path fill="#1967d2" d="M24 9.5 12 0v19z"/>
                 <circle fill="#a8c7fa" cx="12" cy="16.5" r="7.5"/>
                 <path fill="#669df6" d="M4.5 16.5a7.5 7.5 0 0 1 15 0z"/>
               </svg>
-              <span>4,528 citations</span>
+              <span class="scholar-text">Google Scholar <span class="scholar-count">4,528 citations</span></span>
             </a>
           </div>
           <nav class="jump-links" aria-label="On this page">
@@ -907,7 +922,7 @@
     <script>
       // The daily snapshot is separate from the Pages build.
       const badge = document.querySelector('.scholar-badge');
-      const count = badge.querySelector('span');
+      const count = badge.querySelector('.scholar-count');
       const key = 'scholar:_MAKSLkAAAAJ';
       let latest = '2026-12-27';
       function showStats({ profile, citations, updated }) {
