@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Xiao Yang</title>
+    <title>Xiao Yang | AI Efficiency and Generative Models</title>
+    <meta name="description" content="Xiao Yang, Research Director at Canva. Research on efficient inference, self-improving agents, formal verification and generative models for images and video." />
     <style>
       :root {
         --bg: #f7f7f4;
@@ -93,9 +94,41 @@
         margin-top: 10px;
       }
 
-      .bio {
-        margin-top: 18px;
+      .jump-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        margin-top: 8px;
+        font-size: 0.94rem;
       }
+
+      .year-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin: 22px 0 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 1.13rem;
+      }
+
+      .year-heading a {
+        font-weight: 400;
+        font-size: 0.88rem;
+      }
+
+      .pub-item, .year-heading { scroll-margin-top: 14px; }
+      .pub-title a { color: inherit; }
+      .pub-title a:hover, .pub-title a:focus-visible { color: var(--link); }
+      .pub-list .pub-item:last-child .pub-card { border-bottom: 0; }
+      .pub-card .star-badge { width: auto; border: none; }
+      .pub-media a { display: block; }
+      .pub-media img { height: auto; }
+      .pub-card { overflow-wrap: anywhere; }
+      .pub-links a { max-width: 100%; }
+      .pub-links img { object-fit: contain; }
+      .news-list { margin-top: 12px; }
+      a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
 
       .about-copy p + p {
         margin-top: 14px;
@@ -122,7 +155,7 @@
 
       .pub-card {
         display: grid;
-        grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+        grid-template-columns: minmax(0, min(41%, 400px)) minmax(0, 1fr);
         gap: 22px;
         align-items: start;
         padding: 16px 0;
@@ -223,7 +256,7 @@
         }
 
         .pub-card {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
           gap: 14px;
         }
 
@@ -254,11 +287,11 @@
             <a href="https://www.linkedin.com/in/xiao-yang-46464934/" target="_blank" rel="noreferrer">LinkedIn</a>/
             <a href="https://scholar.google.com/citations?user=_MAKSLkAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
           </div>
-          <!-- <p class="bio">
-            I work on large-scale generative models for images and videos. My recent work covers
-            foundation model training, fast inference for diffusion systems, and translating research
-            into product experiences used in TikTok, Douyin, CapCut, and related platforms.
-          </p> -->
+          <nav class="jump-links" aria-label="On this page">
+            <a href="#news">News</a>
+            <a href="#publications">Selected Publications</a>
+            <a href="./kernlean/">KernLean reports</a>
+          </nav>
         </div>
       </header>
 
@@ -266,39 +299,71 @@
         <h2>About</h2>
         <div class="about-copy">
           <p>
-            I am a Research Director at <a href="https://www.canva.com/" target="_blank" rel="noreferrer">Canva Research</a>, where I lead the AI efficiency team. We accelerate training and inference for image, video and language models. Our work supports <a href="https://www.canva.com/magic-layers/" target="_blank" rel="noreferrer">Magic Layers</a>, which turns flat images into editable layers, <a href="https://www.canva.com/newsroom/news/canva-craft/" target="_blank" rel="noreferrer">Craft</a>, an image generator for design, and <a href="https://www.canva.com/newsroom/news/canva-brush/" target="_blank" rel="noreferrer">Brush</a>, a design editing agent.
+            I lead the AI efficiency team at <a href="https://www.canva.com/" target="_blank" rel="noreferrer">Canva Research</a>. We work on <strong>faster inference for large AI models</strong>, <strong>self-improving agents</strong> and <strong>formal verification of inference systems</strong>. We build agents that search for faster ways to run models and refine GPU kernels using feedback from tests and benchmarks. We also built <a href="#kernlean">KernLean</a> to find errors in GPU kernels and the code that launches them.
           </p>
           <p>
-            We build <b>agents that optimize model inference</b>. Given a latency target, an agent can test techniques such as quantization and speculative decoding and compare their effects on output quality. We also study <b>agentic self-improvement</b> at the GPU level, where agents write kernels, check their numerical accuracy and use benchmark results to guide the next iteration.
-          </p>
-          <p>
-            Previously, I was a Senior Staff Research Manager at <a href="https://www.bytedance.com/" target="_blank" rel="noreferrer">ByteDance</a>, where I led a team of 10+ people that shipped more than 20 generative AI projects across TikTok, Douyin and CapCut. Before that, I worked on video advertising at <a href="https://www.meta.com/" target="_blank" rel="noreferrer">Meta</a>.
+            Previously, I was a Senior Staff Research Manager at <a href="https://www.bytedance.com/" target="_blank" rel="noreferrer">ByteDance</a>. I grew the US generative AI team from one researcher to more than ten. I led pretraining for <a href="https://arxiv.org/abs/2503.07703" target="_blank" rel="noreferrer">Seedream</a> and both pretraining and post-training for <a href="#fsvideo">FSVideo</a>. We shipped more than 20 projects across TikTok, Douyin, Jianying and CapCut. Before ByteDance, I worked on video advertising at <a href="https://www.meta.com/" target="_blank" rel="noreferrer">Facebook</a>.
           </p>
           <p>
             I earned my Ph.D. in Computer Science at <a href="https://www.unc.edu/" target="_blank" rel="noreferrer">UNC Chapel Hill</a>, advised by <a href="https://cseweb.ucsd.edu/~mniethammer/author/marc-niethammer/" target="_blank" rel="noreferrer">Dr. Marc Niethammer</a>, and my bachelor's degree in Electrical Engineering at <a href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noreferrer">Tsinghua University</a>.
           </p>
-          <ul class="news-list">
-            <li><b>Efficient models and inference:</b> <a href="https://hhhhhhy5.github.io/multi-future-drafting/" target="_blank" rel="noreferrer">Multi-Future Drafting</a>, <a href="https://arxiv.org/abs/2610.20392v1" target="_blank" rel="noreferrer">FOLD</a>, <a href="https://zephyrzhu1.github.io/FlashGaze/" target="_blank" rel="noreferrer">FlashGaze</a>, <a href="https://pku-yuangroup.github.io/Helios-Page/" target="_blank" rel="noreferrer">Helios</a>, <a href="https://kingofprank.github.io/fsvideo/" target="_blank" rel="noreferrer">FSVideo</a>, <a href="https://huggingface.co/ByteDance/SDXL-Lightning" target="_blank" rel="noreferrer">SDXL-Lightning</a>, and <a href="https://huggingface.co/ByteDance/AnimateDiff-Lightning" target="_blank" rel="noreferrer">AnimateDiff-Lightning</a>.</li>
-            <li><b>Foundation models:</b> <a href="https://yuci-gpt.github.io/SplitMoE/" target="_blank" rel="noreferrer">SplitMoE</a>, <a href="https://arxiv.org/abs/2503.07703" target="_blank" rel="noreferrer">Seedream</a>, <a href="https://mv-dream.github.io/" target="_blank" rel="noreferrer">MVDream</a>, and <a href="https://arxiv.org/abs/2305.08891" target="_blank" rel="noreferrer">zero-terminal SNR</a>.</li>
-            <li><b>Agents and creative applications:</b> <a href="https://phyevolve.github.io/PhyEvolve/" target="_blank" rel="noreferrer">PhyEvolve</a>, <a href="https://github.com/Boese0601/MagicDance" target="_blank" rel="noreferrer">MagicPose</a> and <a href="https://ip-prompter.github.io/" target="_blank" rel="noreferrer">IP-Prompter</a>.</li>
-          </ul>
+          <nav class="jump-links" aria-label="Research highlights">
+            <a href="#pinground">PinGround</a>
+            <a href="#multi-future-drafting">Multi-Future Drafting</a>
+            <a href="#helios">Helios</a>
+            <a href="#sdxl-lightning">SDXL-Lightning</a>
+            <a href="#mvdream">MVDream</a>
+            <a href="#zero-terminal-snr">Zero-terminal SNR</a>
+          </nav>
         </div>
       </section>
 
       <section id="news">
         <h2>News</h2>
+        <p><strong>Hiring in China</strong> · I’m hiring researchers to improve training and inference efficiency for image, video and language models. <a href="mailto:xiaoyang_seravee@outlook.com">Get in touch</a>.</p>
         <ul class="news-list">
-          <li id="kernlean"><span class="meta">[2026/12]</span> We built <b>KernLean</b> to verify GPU kernels in Lean 4 and check how host code launches them. We found and reproduced <b>89 groups of bugs across 13 open-source projects</b>, including FlashAttention, vLLM and SGLang. <a href="./kernlean/">View all 81 public bug reports &rarr;</a></li>
-          <li><b style='color:red;'>Hiring!</b> I am hiring people interested in <b>efficient AI</b> (distillation, quantlization, efficient architecture design, training efficiency improvement etc) for image/video/LLM models in China. Please feel free to contact me if you are interested!</li>
-          <li><span class="meta">[2026/10]</span> Canva launched <a href="https://www.canva.com/newsroom/news/canva-craft/" target="_blank" rel="noreferrer">Craft</a>, a design-focused image generation model that debuted at <b>#4 on DesignArena</b>, behind only OpenAI’s GPT-Image-2.5 Sunburst, GPT-Image-2.5 Flare, and GPT Image 2. Canva also launched <a href="https://www.canva.com/newsroom/news/canva-brush/" target="_blank" rel="noreferrer">Brush</a>, a vision-language design editing model with <b>46% lower cost per edit</b> than Canva’s previous OpenAI-powered design agent. My team developed inference optimizations for both models and contributed to the training strategy for Canva Craft.</li>
-          <li><span class="meta">[2026/06]</span> <a href="https://www.canva.com/magic-layers/" target="_blank" rel="noreferrer">Canva Magic Layers</a> expanded to ChatGPT and Gemini, transforming flat images into editable, layered designs. My team is responsible for end-to-end acceleration of the underlying models. <a href="https://www.canva.com/newsroom/news/magic-layers-ai-assistants/" target="_blank" rel="noreferrer">[Canva Newsroom]</a></li>
+          <li id="kernlean"><span class="meta">[2026/12]</span> With <b>KernLean</b>, our Lean 4 verification framework, we found and reproduced <b>89 groups of bugs across 13 open-source projects</b>, including FlashAttention, vLLM and SGLang. <a href="./kernlean/">View all 81 public bug reports &rarr;</a></li>
+          <li><span class="meta">[2026/12]</span> alphaXiv selected <a href="#helios">Helios</a> for <a href="https://www.alphaxiv.org/abs/2612.the-top-100-ai-papers-in-2026" target="_blank" rel="noreferrer"><i>The Top 100 AI Papers in 2026</i></a> in the “Diffusion and flow models” category. <a href="https://doi.org/10.1109/TPAMI.2026.3750238" target="_blank" rel="noreferrer"><b>IEEE TPAMI</b></a> accepted the paper in November.</li>
+          <li><span class="meta">[2026/11]</span> We introduced <a href="#pinground">PinGround</a> for parallel visual grounding and released <a href="#multi-future-drafting">Multi-Future Drafting</a> with <a href="https://github.com/hhhhhhy5/multi-future-drafting" target="_blank" rel="noreferrer">code</a> and <a href="https://huggingface.co/hhhhhhy5" target="_blank" rel="noreferrer">model checkpoints</a>.</li>
+          <li><span class="meta">[2026/10]</span> Canva launched <a href="https://www.canva.com/newsroom/news/canva-craft/" target="_blank" rel="noreferrer">Craft</a>, an image generator that debuted at <b>#4 on DesignArena</b>, and <a href="https://www.canva.com/newsroom/news/canva-brush/" target="_blank" rel="noreferrer">Brush</a>, a design editing agent that reduced cost per edit by <b>46%</b> compared with Canva’s previous OpenAI-powered agent. My team accelerated inference for both and contributed to Craft’s training strategy.</li>
+          <li><span class="meta">[2026/06]</span> <a href="https://www.canva.com/magic-layers/" target="_blank" rel="noreferrer">Canva Magic Layers</a> <a href="https://www.canva.com/newsroom/news/magic-layers-ai-assistants/" target="_blank" rel="noreferrer">expanded to ChatGPT and Gemini</a>. My team accelerated the models that turn flat images into editable layers.</li>
         </ul>
       </section>
 
       <section id="publications">
         <h2>Selected Publications</h2>
+        <nav class="jump-links" aria-label="Publication years">
+          <a href="#year-2026">2026</a>
+          <a href="#year-2025">2025</a>
+          <a href="#year-2024">2024</a>
+          <a href="#year-2023">2023</a>
+          <a href="#year-2022">2022</a>
+          <a href="https://scholar.google.com/citations?user=_MAKSLkAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">All papers on Google Scholar &rarr;</a>
+        </nav>
+        <h3 class="year-heading" id="year-2026">2026 <a href="#publications">All years &uarr;</a></h3>
         <ul class="pub-list">
-          <li class="pub-item">
+          <li class="pub-item" id="pinground">
+            <div class="pub-card">
+              <div class="pub-media">
+                <a href="https://arxiv.org/html/2611.30304v2#S1.F1" target="_blank" rel="noreferrer">
+                  <img src="./src/pinground_overview.png" width="764" height="691" alt="PinGround overview: spatial anchors find all airplanes in parallel, avoiding the duplicates and missed objects of unanchored parallel queries" loading="lazy" />
+                </a>
+              </div>
+              <div>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2611.30304" target="_blank" rel="noreferrer">PinGround: Pinning Queries to Points for Parallel Grounding in Vision-Language Models</a></p>
+                <p class="pub-venue">arXiv 2026</p>
+                <p class="note">
+                  PinGround anchors each query to an image location so vision-language models can find objects and text in parallel. On Dense200, it reduced GroundAnything-4B latency from 19.07 to 0.87 seconds per image, <strong>21.9× faster</strong> than sequential decoding.
+                </p>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2611.30304" target="_blank" rel="noreferrer">Paper</a>
+                  <a href="https://arxiv.org/pdf/2611.30304" target="_blank" rel="noreferrer">PDF</a>
+                  <a href="https://arxiv.org/html/2611.30304v2#S4.T3" target="_blank" rel="noreferrer">Benchmarks</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" id="multi-future-drafting">
             <div class="pub-card">
               <div class="pub-media">
                 <!-- Official Multi-Future Drafting animation: coherent futures versus mixed prefixes. -->
@@ -307,7 +372,7 @@
                 </video>
               </div>
               <div>
-                <p class="pub-title">Multi-Future Drafting: Mixture Block Drafters for Tree-Verified Speculative Decoding.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2611.13017" target="_blank" rel="noreferrer">Multi-Future Drafting: Mixture Block Drafters for Tree-Verified Speculative Decoding</a></p>
                 <p class="pub-venue">arXiv 2026</p>
                 <p class="note">
                   Lossless speculative decoding that drafts multiple coherent futures in one pass and verifies them in a single tree. Up to 7.8× speedup over autoregressive decoding on Qwen3.5-4B at batch size 1. Code and model checkpoints released.
@@ -321,7 +386,7 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="phyevolve">
             <div class="pub-card">
               <div class="pub-media">
                 <!-- Official PhyEvolve example: foam keeps expanding while occluded. -->
@@ -330,7 +395,7 @@
                 </video>
               </div>
               <div>
-                <p class="pub-title">PhyEvolve: Multi-Agent State-Evolution Planning for Physics-Aware Video Generation.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2610.30717" target="_blank" rel="noreferrer">PhyEvolve: Multi-Agent State-Evolution Planning for Physics-Aware Video Generation</a></p>
                 <p class="pub-venue">arXiv 2026</p>
                 <p class="note">
                   A multi-agent framework that plans physical state evolution to improve video generation through prompt enhancement, without retraining or modifying the underlying model.
@@ -342,7 +407,7 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="fold">
             <div class="pub-card">
               <div class="pub-media">
                 <a href="https://arxiv.org/html/2610.20392v1#S3.F4" target="_blank" rel="noreferrer">
@@ -350,19 +415,19 @@
                 </a>
               </div>
               <div>
-                <p class="pub-title">FOLD: Position-Free Far Memory with Local Order for Long-Context Speculative Decoding.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2610.20392" target="_blank" rel="noreferrer">FOLD: Position-Free Far Memory with Local Order for Long-Context Speculative Decoding</a></p>
                 <p class="pub-venue">arXiv 2026</p>
                 <p class="note">
                   Training-free speculative decoding for long-context LLMs, preserving local positions while retaining distant context as far memory. Evaluated on contexts up to 256K tokens.
                 </p>
                 <div class="pub-links">
-                  <a href="https://arxiv.org/abs/2610.20392v1" target="_blank" rel="noreferrer">Paper</a>
+                  <a href="https://arxiv.org/abs/2610.20392" target="_blank" rel="noreferrer">Paper</a>
                   <a href="https://github.com/NuyoahNasuS/FOLD" target="_blank" rel="noreferrer">Code</a>
                 </div>
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="flashgaze">
             <div class="pub-card">
               <div class="pub-media">
                 <!-- Original video and retained patches from the official FlashGaze project. -->
@@ -372,19 +437,19 @@
                 </video>
               </div>
               <div>
-                <p class="pub-title">FlashGaze: Training-Free Multi-Scale Patch Pruning For Efficient Video Understanding.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2610.04225" target="_blank" rel="noreferrer">FlashGaze: Training-Free Multi-Scale Patch Pruning For Efficient Video Understanding</a></p>
                 <p class="pub-venue">arXiv 2026</p>
                 <p class="note">
                   Training-free patch pruning for efficient video understanding. On Qwen3-VL-8B, retains 98% of baseline accuracy on LongVideoBench with up to 5.4× faster vision encoding and 17× faster MLLM prefill.
                 </p>
                 <div class="pub-links">
                   <a href="https://zephyrzhu1.github.io/FlashGaze/" target="_blank" rel="noreferrer">Project</a>
-                  <a href="https://arxiv.org/abs/2610.04225v1" target="_blank" rel="noreferrer">Paper</a>
+                  <a href="https://arxiv.org/abs/2610.04225" target="_blank" rel="noreferrer">Paper</a>
                 </div>
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="splitmoe">
             <div class="pub-card">
               <div class="pub-media">
                 <!-- Four text-to-video samples from the official SplitMoE project gallery. -->
@@ -393,10 +458,10 @@
                 </video>
               </div>
               <div>
-                <p class="pub-title">Breaking the Uniformity Trap: Scaling Video Diffusion Model via SplitMoE.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2609.38140" target="_blank" rel="noreferrer">Breaking the Uniformity Trap: Scaling Video Diffusion Model via SplitMoE</a></p>
                 <p class="pub-venue pub-spotlight">NeurIPS 2026 · Spotlight</p>
                 <p class="note">
-                  A 27B video diffusion MOE model with 14B activated parameters, splitting semantic and generic experts to improve generation quality and routing coherence.
+                  SplitMoE separates semantic and general-purpose experts in a 27B video diffusion model. It activates 14B parameters per token.
                 </p>
                 <div class="pub-links">
                   <a href="https://yuci-gpt.github.io/SplitMoE/" target="_blank" rel="noreferrer">Project</a>
@@ -405,24 +470,26 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="helios">
             <div class="pub-card">
               <div class="pub-media">
                 <video src="./src/helios_features.mp4" controls playsinline autoplay muted loop preload="metadata"></video>
               </div>
               <div>
-                <p class="pub-title">Helios: Real Real-Time Long Video Generation Model.</p>
-                <p class="pub-venue">arXiv 2026</p>
+                <p class="pub-title"><a href="https://doi.org/10.1109/TPAMI.2026.3750238" target="_blank" rel="noreferrer">Helios: Real Real-Time Long Video Generation Model</a></p>
+                <p class="pub-venue">IEEE TPAMI 2026</p>
+                <a class="pub-venue pub-spotlight" href="https://www.alphaxiv.org/abs/2612.the-top-100-ai-papers-in-2026" target="_blank" rel="noreferrer">alphaXiv Top 100 AI Papers in 2026</a>
                 <p class="note">
-                  A 14B real-time long video generation model capable of generating video at 19.5 FPS on a single H100.
+                  Helios is the first 14B video model to reach 19.5 FPS on a single NVIDIA H100. It supports minute-scale video generation.
                 </p>
                 <div class="pub-links">
                   <a href="https://pku-yuangroup.github.io/Helios-Page/" target="_blank" rel="noreferrer">Project</a>
-                  <a href="https://arxiv.org/abs/2603.04379" target="_blank" rel="noreferrer">Paper</a>
+                  <a href="https://doi.org/10.1109/TPAMI.2026.3750238" target="_blank" rel="noreferrer">Paper</a>
+                  <a href="https://arxiv.org/abs/2603.04379" target="_blank" rel="noreferrer">arXiv</a>
                   <a href="https://github.com/PKU-YuanGroup/Helios?tab=readme-ov-file" target="_blank" rel="noreferrer">
                     Code
                     <img
-                      class="star-badge"
+                      class="star-badge" loading="lazy" onerror="this.remove()"
                       src="https://img.shields.io/github/stars/PKU-YuanGroup/Helios?style=social"
                       alt="GitHub stars for PKU-YuanGroup Helios"
                     />
@@ -431,16 +498,36 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="one-dva">
+            <div class="pub-card">
+              <div class="pub-media">
+                <a href="https://arxiv.org/html/2602.04220v1#S4.F4" target="_blank" rel="noreferrer">
+                  <img src="./src/one_dva_reconstruction.webp" width="2026" height="819" alt="One-DVA video reconstructions at different token budgets" loading="lazy" />
+                </a>
+              </div>
+              <div>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2602.04220" target="_blank" rel="noreferrer">Adaptive 1D Video Diffusion Autoencoder</a></p>
+                <p class="pub-venue">arXiv 2026</p>
+                <p class="note">
+                  One-DVA encodes a video as a sequence of variable length. It can use fewer tokens for simple clips and preserve more detail for complex motion by increasing the token budget.
+                </p>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2602.04220" target="_blank" rel="noreferrer">Paper</a>
+                  <a href="https://arxiv.org/pdf/2602.04220" target="_blank" rel="noreferrer">PDF</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="pub-item" id="fsvideo">
             <div class="pub-card">
               <div class="pub-media">
                 <video src="./src/FSVideo_demo.mp4" controls playsinline autoplay muted loop preload="metadata"></video>
               </div>
               <div>
-                <p class="pub-title">FSVideo: Fast Speed Video Diffusion Model in a Highly-Compressed Latent Space.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2602.02092" target="_blank" rel="noreferrer">FSVideo: Fast Speed Video Diffusion Model in a Highly-Compressed Latent Space</a></p>
                 <p class="pub-venue">arXiv 2026</p>
                 <p class="note">
-                  A 28B video generation model achieving high quality, 720P video generation while being 42.3× faster than WAN 14B video models.
+                  For a five-second 720p video on two H100s, FSVideo’s diffusion transformer ran in 19.4 seconds, 42.3× faster than Wan2.1-I2V-14B at comparable quality.
                 </p>
                 <div class="pub-links">
                   <a href="https://kingofprank.github.io/fsvideo/" target="_blank" rel="noreferrer">Project</a>
@@ -449,19 +536,42 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="focal-guidance">
             <div class="pub-card">
               <div class="pub-media">
-                <img
+                <a href="https://arxiv.org/html/2601.07287v1#S4.F4" target="_blank" rel="noreferrer">
+                  <img src="./src/focal_guidance_comparison.webp" width="1959" height="1119" alt="Image-to-video results with and without Focal Guidance" loading="lazy" />
+                </a>
+              </div>
+              <div>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2601.07287" target="_blank" rel="noreferrer">Focal Guidance: Unlocking Controllability from Semantic-Weak Layers in Video Diffusion Models</a></p>
+                <p class="pub-venue">arXiv 2026</p>
+                <p class="note">
+                  Focal Guidance strengthens text instructions in layers that rely too heavily on the reference image. It improved instruction following on our benchmark by 3.97% for Wan2.1-I2V and 7.44% for HunyuanVideo-I2V.
+                </p>
+                <div class="pub-links">
+                  <a href="https://arxiv.org/abs/2601.07287" target="_blank" rel="noreferrer">Paper</a>
+                  <a href="https://arxiv.org/pdf/2601.07287" target="_blank" rel="noreferrer">PDF</a>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <h3 class="year-heading" id="year-2025">2025 <a href="#publications">All years &uarr;</a></h3>
+        <ul class="pub-list">
+          <li class="pub-item" id="ip-prompter">
+            <div class="pub-card">
+              <div class="pub-media">
+                <img loading="lazy"
                   src="./src/ipprompter.jpg"
                   alt="IP Prompter sample results"
                 />
               </div>
               <div>
-                <p class="pub-title">IP-Prompter: Training-Free Theme-Specific Image Generation via Dynamic Visual Prompting.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2501.15641" target="_blank" rel="noreferrer">IP-Prompter: Training-Free Theme-Specific Image Generation via Dynamic Visual Prompting</a></p>
                 <p class="pub-venue">SIGGRAPH 2025</p>
                 <p class="note">
-                  Training-free personalization method achiving state-of-the-art character identity preserving, style consistency and text alignment results.
+                  IP-Prompter uses visual prompts to preserve character identity and style across images without additional training.
                 </p>
                 <div class="pub-links">
                   <a href="https://ip-prompter.github.io/" target="_blank" rel="noreferrer">Project</a>
@@ -471,19 +581,22 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+        </ul>
+        <h3 class="year-heading" id="year-2024">2024 <a href="#publications">All years &uarr;</a></h3>
+        <ul class="pub-list">
+          <li class="pub-item" id="sdxl-lightning">
             <div class="pub-card">
               <div class="pub-media">
-                <img
+                <img loading="lazy"
                   src="./src/sdxl_lightning_samples.jpg"
                   alt="SDXL-Lightning sample results"
                 />
               </div>
               <div>
-                <p class="pub-title">SDXL-Lightning: Progressive Adversarial Diffusion Distillation.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2402.13929" target="_blank" rel="noreferrer">SDXL-Lightning: Progressive Adversarial Diffusion Distillation</a></p>
                 <p class="pub-venue">arXiv 2024</p>
                 <p class="note">
-                  Industry-standard few-step SDXL acceleration method.
+                  SDXL-Lightning generates high-resolution images in a few denoising steps. The model has been run more than a billion times on Replicate.
                 </p>
                 <div class="pub-links">
                   <a href="https://arxiv.org/abs/2402.13929" target="_blank" rel="noreferrer">Paper</a>
@@ -492,14 +605,14 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="animatediff-lightning">
             <div class="pub-card">
               <video src="./src/animatediff-lightning.mp4" controls playsinline autoplay muted loop preload="metadata"></video>
               <div>
-                <p class="pub-title">AnimateDiff-Lightning: Cross-Model Diffusion Distillation.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2403.12706" target="_blank" rel="noreferrer">AnimateDiff-Lightning: Cross-Model Diffusion Distillation</a></p>
                 <p class="pub-venue">arXiv 2024</p>
                 <p class="note">
-                  SOTA few-step video generation for animatediff; >60 million downloads on Huggingface.
+                  AnimateDiff-Lightning accelerates video generation across different image models through cross-model distillation. It has been downloaded more than 60 million times on Hugging Face.
                 </p>
                 <div class="pub-links">
                   <a href="https://arxiv.org/abs/2403.12706" target="_blank" rel="noreferrer">Paper</a>
@@ -508,24 +621,24 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="mvdream">
             <div class="pub-card">
-              <img
+              <img loading="lazy"
                 src="./src/mvdream.gif"
                 alt="mvdream sample results"
               />
               <div>
-                <p class="pub-title">MVDream: Multi-view Diffusion for 3D Generation.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2308.16512" target="_blank" rel="noreferrer">MVDream: Multi-view Diffusion for 3D Generation</a></p>
                 <p class="pub-venue">ICLR 2024</p>
                 <p class="note">
-                  First method to solve Janus problem for 3D generation.
+                  MVDream generates consistent views of a 3D object from a text prompt. <a href="https://arxiv.org/html/2402.05054v1" target="_blank" rel="noreferrer">LGM</a> uses these views to reconstruct 3D objects. <a href="https://github.com/NVlabs/dream-in-4d" target="_blank" rel="noreferrer">NVIDIA’s Dream-in-4D</a> uses MVDream to build a static 3D scene before learning how it moves.
                 </p>
                 <div class="pub-links">
                   <a href="https://mv-dream.github.io/" target="_blank" rel="noreferrer">Project</a>
                   <a href="https://arxiv.org/abs/2308.16512" target="_blank" rel="noreferrer">Paper</a>
                   <a href="https://github.com/bytedance/MVDream" target="_blank" rel="noreferrer">Code
                       <img
-                      class="star-badge"
+                      class="star-badge" loading="lazy" onerror="this.remove()"
                       src="https://img.shields.io/github/stars/bytedance/MVDream?style=social"
                       alt="GitHub stars for bytedance MVDream"
                     />
@@ -534,24 +647,24 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="magicpose">
             <div class="pub-card">
-              <img
+              <img loading="lazy"
                 src="./src/magicdance.jpeg"
                 alt="magicdance sample results"
               />
               <div>
-                <p class="pub-title">MagicPose: Realistic Human Poses and Facial Expressions Retargeting with Identity-aware Diffusion.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2311.12052" target="_blank" rel="noreferrer">MagicPose: Realistic Human Poses and Facial Expressions Retargeting with Identity-aware Diffusion</a></p>
                 <p class="pub-venue">ICML 2024</p>
                 <p class="note">
-                  High performance pose and expression retargeting.
+                  MagicPose transfers body movements and facial expressions from a reference video while preserving the subject’s appearance.
                 </p>
                 <div class="pub-links">
                   <a href="https://boese0601.github.io/magicdance/" target="_blank" rel="noreferrer">Project</a>
                   <a href="https://arxiv.org/abs/2311.12052" target="_blank" rel="noreferrer">Paper</a>
                   <a href="https://github.com/Boese0601/MagicDance" target="_blank" rel="noreferrer">Code
                       <img
-                      class="star-badge"
+                      class="star-badge" loading="lazy" onerror="this.remove()"
                       src="https://img.shields.io/github/stars/Boese0601/MagicDance?style=social"
                       alt="GitHub stars for magicdance"
                     />
@@ -560,17 +673,17 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="zero-terminal-snr">
             <div class="pub-card">
-              <img
+              <img loading="lazy"
                 src="./src/zero_snr.png"
                 alt="zero-terminal SNR sample results"
               />
               <div>
-                <p class="pub-title">Common Diffusion Noise Schedules and Sample Steps are Flawed.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2305.08891" target="_blank" rel="noreferrer">Common Diffusion Noise Schedules and Sample Steps are Flawed</a></p>
                 <p class="pub-venue">WACV 2024</p>
                 <p class="note">
-                  Zero-terminal SNR. Widely-used noise schedule fix for diffusion model for image/video/3D generation
+                  We showed that leaving a trace of the original image in the final noising step makes it harder to generate very dark or bright images. Our zero-terminal SNR correction is available in <a href="https://huggingface.co/docs/diffusers/api/schedulers/ddim" target="_blank" rel="noreferrer">Hugging Face Diffusers</a> and used in <a href="https://arxiv.org/abs/2311.10709" target="_blank" rel="noreferrer">Meta’s Emu Video</a>, <a href="https://huggingface.co/zai-org/CogVideoX-5b/blob/main/scheduler/scheduler_config.json" target="_blank" rel="noreferrer">CogVideoX-5B</a> and the <a href="https://huggingface.co/tencent/Hunyuan3D-2/blob/main/hunyuan3d-paint-v2-0/scheduler/scheduler_config.json" target="_blank" rel="noreferrer">Hunyuan3D 2.0 texture generator</a>.
                 </p>
                 <div class="pub-links">
                   <a href="https://arxiv.org/abs/2305.08891" target="_blank" rel="noreferrer">Paper</a>
@@ -578,14 +691,14 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="moma">
             <div class="pub-card">
-              <img
+              <img loading="lazy"
                 src="./src/moma.png"
                 alt="moma"
               />
               <div>
-                <p class="pub-title">MoMA: Multimodal LLM Adapter for Fast Personalized Image Generation.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2404.05674" target="_blank" rel="noreferrer">MoMA: Multimodal LLM Adapter for Fast Personalized Image Generation</a></p>
                 <p class="pub-venue">ECCV 2024</p>
                 <p class="note">
                   Training-free image personalization method via multimodal LLM prompting.
@@ -595,7 +708,7 @@
                   <a href="https://arxiv.org/abs/2404.05674" target="_blank" rel="noreferrer">Paper</a>
                   <a href="https://github.com/bytedance/MoMA" target="_blank" rel="noreferrer">Code
                       <img
-                      class="star-badge"
+                      class="star-badge" loading="lazy" onerror="this.remove()"
                       src="https://img.shields.io/github/stars/bytedance/MoMA?style=social"
                       alt="GitHub stars for magicdance"
                     />
@@ -604,14 +717,17 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+        </ul>
+        <h3 class="year-heading" id="year-2023">2023 <a href="#publications">All years &uarr;</a></h3>
+        <ul class="pub-list">
+          <li class="pub-item" id="panic-3d">
             <div class="pub-card">
-              <img
+              <img loading="lazy"
                 src="./src/panic-3d.gif"
                 alt="panic-3d sample results"
               />
               <div>
-                <p class="pub-title">PAniC-3D: Stylized Single-view 3D Reconstruction from Portraits of Anime Characters.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2303.14587" target="_blank" rel="noreferrer">PAniC-3D: Stylized Single-view 3D Reconstruction from Portraits of Anime Characters</a></p>
                 <p class="pub-venue">CVPR 2023</p>
                 <p class="note">
                   GAN-based single-view-to-3D reconstruction method for anime characters with strong stylization handling capability.
@@ -620,7 +736,7 @@
                   <a href="https://arxiv.org/abs/2303.14587" target="_blank" rel="noreferrer">Paper</a>
                   <a href="https://github.com/ShuhongChen/panic3d-anime-reconstruction" target="_blank" rel="noreferrer">Code
                       <img
-                      class="star-badge"
+                      class="star-badge" loading="lazy" onerror="this.remove()"
                       src="https://img.shields.io/github/stars/ShuhongChen/panic3d-anime-reconstruction?style=social"
                       alt="GitHub stars for panic3d"
                     />
@@ -629,23 +745,23 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+          <li class="pub-item" id="shifted-diffusion">
             <div class="pub-card">
-              <img
+              <img loading="lazy"
                 src="./src/shifted_diffusion.png"
                 alt="shift diffusion sample results"
               />
               <div>
-                <p class="pub-title">Shifted Diffusion for Text-to-image Generation.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2211.15388" target="_blank" rel="noreferrer">Shifted Diffusion for Text-to-image Generation</a></p>
                 <p class="pub-venue">CVPR 2023</p>
                 <p class="note">
-                  SOTA open-source text-to-image generation model in DALL-E 2 era.
+                  Shifted Diffusion learns a prior over image embeddings to guide text-to-image generation.
                 </p>
                 <div class="pub-links">
                   <a href="https://arxiv.org/abs/2211.15388" target="_blank" rel="noreferrer">Paper</a>
                   <a href="https://github.com/drboog/Shifted_Diffusion" target="_blank" rel="noreferrer">Code
                       <img
-                      class="star-badge"
+                      class="star-badge" loading="lazy" onerror="this.remove()"
                       src="https://img.shields.io/github/stars/drboog/Shifted_Diffusion?style=social"
                       alt="GitHub stars for magicdance"
                     />
@@ -654,23 +770,26 @@
               </div>
             </div>
           </li>
-          <li class="pub-item">
+        </ul>
+        <h3 class="year-heading" id="year-2022">2022 <a href="#publications">All years &uarr;</a></h3>
+        <ul class="pub-list">
+          <li class="pub-item" id="semanticstylegan">
             <div class="pub-card">
               <div class="pub-media">
                 <video src="./src/sem-stylegan.mp4" controls playsinline autoplay muted loop preload="metadata"></video>
               </div>
               <div>
-                <p class="pub-title">SemanticStyleGAN: Learning Compositonal Generative Priors for Controllable Image Synthesis and Editing.</p>
+                <p class="pub-title"><a href="https://arxiv.org/abs/2112.02236" target="_blank" rel="noreferrer">SemanticStyleGAN: Learning Compositional Generative Priors for Controllable Image Synthesis and Editing</a></p>
                 <p class="pub-venue">CVPR 2022</p>
                 <p class="note">
-                  Stylegan-based model for compositional image generation and editing.
+                  StyleGAN-based model for compositional image generation and editing.
                 </p>
                 <div class="pub-links">
                   <a href="https://semanticstylegan.github.io/" target="_blank" rel="noreferrer">Project</a>
                   <a href="https://arxiv.org/abs/2112.02236" target="_blank" rel="noreferrer">Paper</a>
                   <a href="https://github.com/seasonSH/SemanticStyleGAN" target="_blank" rel="noreferrer">Code
                       <img
-                      class="star-badge"
+                      class="star-badge" loading="lazy" onerror="this.remove()"
                       src="https://img.shields.io/github/stars/seasonSH/SemanticStyleGAN?style=social"
                       alt="GitHub stars for SemanticStyleGAN"
                     />
@@ -680,7 +799,7 @@
             </div>
           </li>
         </ul>
-        <p class="note">Last update date: 2026/11.</p>
+        <p class="note">Updated December 2026 · <a href="#about">Back to About &uarr;</a></p>
       </section>
     </main>
   </body>
