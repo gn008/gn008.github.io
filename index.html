@@ -326,9 +326,10 @@
         <ul class="news-list">
           <li id="kernlean"><span class="meta">[2026/12]</span> With <b>KernLean</b>, our Lean 4 verification framework, we found and reproduced <b>89 groups of bugs across 13 open-source projects</b>, including FlashAttention, vLLM and SGLang. <a href="./kernlean/">View all 81 public bug reports &rarr;</a></li>
           <li><span class="meta">[2026/12]</span> alphaXiv selected <a href="#helios">Helios</a> for <a href="https://www.alphaxiv.org/abs/2612.the-top-100-ai-papers-in-2026" target="_blank" rel="noreferrer"><i>The Top 100 AI Papers in 2026</i></a> in the “Diffusion and flow models” category. <a href="https://doi.org/10.1109/TPAMI.2026.3750238" target="_blank" rel="noreferrer"><b>IEEE TPAMI</b></a> accepted the paper in November.</li>
+          <li id="magic-layers"><span class="meta">[2026/12]</span> By December 10, <b>over 31 million people</b> had used <a href="https://www.canva.com/magic-layers/" target="_blank" rel="noreferrer">Canva Magic Layers</a> <b>more than 216 million times</b>. My team accelerated the models that turn flat images into editable layers. The feature is also available in <a href="https://www.canva.com/newsroom/news/magic-layers-ai-assistants/" target="_blank" rel="noreferrer">ChatGPT and Gemini</a>.</li>
           <li><span class="meta">[2026/11]</span> We released <a href="#multi-future-drafting">Multi-Future Drafting</a> for lossless speculative decoding, including <a href="https://github.com/hhhhhhy5/multi-future-drafting" target="_blank" rel="noreferrer">code</a> and <a href="https://huggingface.co/hhhhhhy5" target="_blank" rel="noreferrer">model checkpoints</a>.</li>
-          <li><span class="meta">[2026/10]</span> Canva launched <a href="https://www.canva.com/newsroom/news/canva-craft/" target="_blank" rel="noreferrer">Craft</a>, an image generator that debuted at <b>#4 on DesignArena</b>, and <a href="https://www.canva.com/newsroom/news/canva-brush/" target="_blank" rel="noreferrer">Brush</a>, a design editing agent that reduced cost per edit by <b>46%</b> compared with Canva’s previous OpenAI-powered agent. My team accelerated inference for both and contributed to Craft’s training strategy.</li>
-          <li><span class="meta">[2026/06]</span> <a href="https://www.canva.com/magic-layers/" target="_blank" rel="noreferrer">Canva Magic Layers</a> <a href="https://www.canva.com/newsroom/news/magic-layers-ai-assistants/" target="_blank" rel="noreferrer">expanded to ChatGPT and Gemini</a>. My team accelerated the models that turn flat images into editable layers.</li>
+          <li id="craft"><span class="meta">[2026/10]</span> <a href="https://www.canva.com/newsroom/news/canva-craft/" target="_blank" rel="noreferrer">Canva Craft</a> debuted at <b>#4 overall</b> on DesignArena’s image generation leaderboard. It ranked <b>first in People &amp; Portraits</b> out of 87 models and <b>first in Landscapes &amp; Nature</b> out of 85. My team accelerated inference and contributed to Craft’s training strategy.</li>
+          <li id="brush"><span class="meta">[2026/10]</span> We accelerated inference for <a href="https://www.canva.com/newsroom/news/canva-brush/" target="_blank" rel="noreferrer">Canva Brush</a>, a design editing agent. Brush cut the cost per edit by <b>46%</b> compared with Canva’s previous OpenAI-powered agent.</li>
         </ul>
       </section>
 
@@ -355,7 +356,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2611.30304" target="_blank" rel="noreferrer">PinGround: Pinning Queries to Points for Parallel Grounding in Vision-Language Models</a></p>
                 <p class="pub-venue">arXiv 2026</p>
                 <p class="note">
-                  PinGround anchors each query to an image location so vision-language models can find objects and text in parallel. On Dense200, it reduced GroundAnything-4B latency from 19.07 to 0.87 seconds per image, <strong>21.9× faster</strong> than sequential decoding.
+                  PinGround anchors each query to an image location so vision-language models can find objects and text in parallel.
                 </p>
                 <div class="pub-links">
                   <a href="https://arxiv.org/abs/2611.30304" target="_blank" rel="noreferrer">Paper</a>
@@ -377,7 +378,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2611.13017" target="_blank" rel="noreferrer">Multi-Future Drafting: Mixture Block Drafters for Tree-Verified Speculative Decoding</a></p>
                 <p class="pub-venue">arXiv 2026</p>
                 <p class="note">
-                  Lossless speculative decoding that drafts multiple coherent futures in one pass and verifies them in a single tree. <strong>Up to 7.8× speedup</strong> over autoregressive decoding on Qwen3.5-4B at batch size 1. Code and model checkpoints released.
+                  Multi-Future Drafting generates several candidate continuations in one pass and verifies them together in a tree, preserving the target model’s output distribution.
                 </p>
                 <div class="pub-links">
                   <a href="https://hhhhhhy5.github.io/multi-future-drafting/" target="_blank" rel="noreferrer">Project</a>
@@ -442,7 +443,7 @@
                 <p class="pub-title"><a href="https://arxiv.org/abs/2610.04225" target="_blank" rel="noreferrer">FlashGaze: Training-Free Multi-Scale Patch Pruning For Efficient Video Understanding</a></p>
                 <p class="pub-venue">arXiv 2026</p>
                 <p class="note">
-                  Training-free patch pruning for efficient video understanding. On Qwen3-VL-8B, retains 98% of baseline accuracy on LongVideoBench with up to 5.4× faster vision encoding and <strong>up to 17× faster MLLM prefill</strong>.
+                  On LongVideoBench, FlashGaze cut Qwen3-VL-8B’s time to first token by <strong>92%</strong>, from 71.7 to 5.4 seconds, while retaining <strong>98% of baseline accuracy</strong> (65.5% vs. 66.7%).
                 </p>
                 <div class="pub-links">
                   <a href="https://zephyrzhu1.github.io/FlashGaze/" target="_blank" rel="noreferrer">Project</a>
